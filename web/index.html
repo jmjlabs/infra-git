@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>infra-git — SHA-1 Merkle Object Store &amp; Myers Diff Playground | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // Category 4 — Storage &amp; Infrastructure (Java 25 + TeaVM)</div>
+      <h1>infra-git</h1>
+      <p class="subtitle">Content-addressable Git Merkle DAG engine (<code>blob</code>, binary <code>tree</code>, <code>commit</code> SHA-1 objects, branch refs, checkout reconciliation, and Eugene Myers $O(ND)$ line diffing) compiled from Java via TeaVM.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting TeaVM Java Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>Virtual Worktree &amp; Git Operations</span>
+        <span id="headRefBadge">ref: refs/heads/main</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-action="write_diff">Edit &amp; Run Myers Diff</button>
+        <button type="button" data-action="commit_all">Stage &amp; Commit Tree</button>
+        <button type="button" data-action="log">git log (Commit DAG)</button>
+        <button type="button" data-action="cat_head">cat-file -p HEAD</button>
+        <button type="button" data-action="branch_checkout">Checkout feature/branch</button>
+        <button type="button" data-action="reset">Reset Repo</button>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="filePath">Worktree File Path</label>
+          <input id="filePath" type="text" value="src/Main.java" />
+        </div>
+        <div class="field-group">
+          <label for="branchRef">Target Branch / SHA (For Checkout / cat-file)</label>
+          <input id="branchRef" type="text" value="feature/myers-diff" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="fileBody">Worktree File Content</label>
+        <textarea id="fileBody" style="min-height: 135px;">class Main {
+  int version = 2;
+  String engine = "Java 25 Merkle DAG";
+}</textarea>
+      </div>
+
+      <div class="field-group">
+        <label for="commitMsg">Commit Message</label>
+        <input id="commitMsg" type="text" value="Upgrade Main.java to v2 Merkle engine" />
+      </div>
+
+      <button id="commitPrimaryBtn" type="button" class="btn-primary">Stage Worktree, Write Tree &amp; Commit</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>Git Plumbing / Porcelain Inspector</span>
+        <span id="shaBadge">HEAD</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Waiting for TeaVM AOT Java runtime...</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">HEAD Commit</div>
+          <div id="mSha" class="metric-val">—</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Loose Objects</div>
+          <div id="mObjs" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Branches</div>
+          <div id="mBranches" class="metric-val">1</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/infra-git">github.com/jmjlabs/infra-git</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script src="./teavm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
